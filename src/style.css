@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Roboto Mono", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+:root {
+  --aim-white: oklch(1 0 0);
+  --aim-white-soft: oklch(0.9791 0 0);
+  --aim-white-mute: oklch(0.9612 0 0);
+
+  --aim-black: oklch(0.209 0 0);
+  --aim-black-soft: oklch(0.252 0 0);
+  --aim-black-mute: oklch(0.2768 0 0);
+
+  --aim-indigo: oklch(0.3564 0.0391 248.97);
+
+  --aim-divider-light-1: oklch(0.3562 0 0 / 29%);
+  --aim-divider-light-2: oklch(0.3562 0 0 / 12%);
+  --aim-divider-dark-1: oklch(0.4459 0 0 / 65%);
+  --aim-divider-dark-2: oklch(0.4459 0 0 / 48%);
+
+  --aim-text-light-1: var(--aim-indigo);
+  --aim-text-light-2: oklch(0.3562 0 0 / 66%);
+  --aim-text-dark-1: var(--aim-white);
+  --aim-text-dark-2: oklch(0.9401 0 0 / 64%);
+}
+
+:root {
+  --color-background: var(--aim-white);
+  --color-background-soft: var(--aim-white-soft);
+  --color-background-mute: var(--aim-white-mute);
+
+  --color-border: var(--aim-divider-light-2);
+  --color-border-hover: var(--aim-divider-light-1);
+
+  --color-heading: var(--aim-text-light-1);
+  --color-text: var(--aim-text-light-1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: var(--aim-black);
+    --color-background-soft: var(--aim-black-soft);
+    --color-background-mute: var(--aim-black-mute);
+
+    --color-border: var(--aim-divider-dark-2);
+    --color-border-hover: var(--aim-divider-dark-1);
+
+    --color-heading: var(--aim-text-dark-1);
+    --color-text: var(--aim-text-dark-2);
+  }
+}
+
+body {
+  color: var(--color-text);
+  letter-spacing: -0.0369144em;
+  background: var(--color-background);
+  transition: color 0.5s, background-color 0.5s;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
